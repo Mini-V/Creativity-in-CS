@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Creature Communicator - Support</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">Creature Communicator</div>
+      <ul class="nav-tabs">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="addons.html">Add-Ons</a></li>
+        <li><a href="support.html" class="active">Support</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section>
+      <h2>Product Support</h2>
+      <p style="text-align: center; margin-bottom: 1.5rem;">Have questions about the Creature Communicator or need assistance with your prototype? Send us a message!</p>
+    <form id="supportForm">
+    <input id="name" type="text" placeholder="Your Name" required />
+    <input id="email" type="email" placeholder="Your Email Address" required />
+    <textarea id="message" rows="4" placeholder="How can we help you?" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+    </section>
+
+    <section style="margin-top: 2rem;">
+      <h2>Frequently Asked Questions</h2>
+      <div style="text-align: left; max-width: 700px; margin: 0 auto;">
+        <p><strong>Q: Does the mask require Wi-Fi or cellular data?</strong><br>
+        A: No, all translation models run locally on the integrated processor chip inside the mask!</p>
+        <br>
+        <p><strong>Q: Is it safe for everyday animal interaction?</strong><br>
+        A: Yes, the audio emission uses comfortable decibel levels tailored to be non-threatening to sensitive animal hearing.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Creature Communicator. School Project Presentation.</p>
+  </footer>
+
+  <script>
+const form = document.getElementById("supportForm");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const ticket = {
+        id: Date.now(),
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        message: document.getElementById("message").value,
+        status: "Open",
+        date: new Date().toLocaleString()
+    };
+
+    // Get existing tickets
+    let tickets = JSON.parse(localStorage.getItem("tickets")) || [];
+
+    // Add this ticket
+    tickets.push(ticket);
+
+    // Save tickets
+    localStorage.setItem("tickets", JSON.stringify(tickets));
+
+    alert("Ticket submitted! Ticket #" + ticket.id);
+
+    form.reset();
+
+    console.log("New ticket:", ticket);
+  });
+  </script>
+</body>
+</html>
